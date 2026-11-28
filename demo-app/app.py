@@ -9,7 +9,7 @@ load_dotenv()
 
 app = Flask(__name__)
 
-# Error logs ko demo-app/app.log mein save karne ka setup
+# Configure error logging to demo-app/app.log
 log_path = os.path.join(os.path.dirname(__file__), "app.log")
 logging.basicConfig(
     filename=log_path,
@@ -17,7 +17,9 @@ logging.basicConfig(
     format="%(asctime)s - %(levelname)s - %(message)s"
 )
 
-flagsmith = Flagsmith(environment_key=os.getenv("FLAGSMITH_ENV_KEY"))
+flagsmith = Flagsmith(
+    environment_key=os.getenv("FLAGSMITH_ENV_KEY") or os.getenv("FLAGSMITH_CLIENT_KEY")
+)
 
 @app.route("/")
 def home():
@@ -26,7 +28,7 @@ def home():
 @app.route("/checkout")
 def checkout():
     flags = flagsmith.get_environment_flags()
-    
+
     # Flagsmith Feature Flag check
     if flags.is_feature_enabled("new_checkout_flow"):
         try:

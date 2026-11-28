@@ -62,8 +62,9 @@ pip install flask flagsmith google-genai python-dotenv requests rich
 ### 3. Configure Environment Variables
 Create a `.env` file in the project root with your Flagsmith and Gemini credentials:
 ```env
-FLAGSMITH_ADMIN_KEY=your_flagsmith_admin_api_token
+FLAGSMITH_ENV_KEY=your_flagsmith_server_or_environment_sdk_key
 FLAGSMITH_CLIENT_KEY=your_flagsmith_environment_client_key
+FLAGSMITH_ADMIN_KEY=your_flagsmith_admin_api_token
 GEMINI_API_KEY=your_gemini_api_key
 ```
 

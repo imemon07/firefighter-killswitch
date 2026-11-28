@@ -20,9 +20,9 @@ An automated SRE incident response agent and reusable Agent Skill that detects p
 ---
 
 ## 🚩 How We Used Flagsmith
-* **Flagsmith Cloud & Feature Flags:** Controls the live rollout of `new_checkout_flow` in the demo e-commerce checkout service.
-* **Flagsmith Python SDK:** Integrated directly into `demo-app/app.py` to evaluate `is_feature_enabled("new_checkout_flow")` at runtime and route traffic between the new buggy flow and the safe legacy flow.
-* **Flagsmith REST API (v1 & v2 Feature Versioning):** Used by `agent/tools.py` to inspect environment metadata and target flag state (v1), and to execute safe, versioned production kill-switch rollbacks (v2 Feature Versioning API).
+- **Flagsmith Cloud & Feature Flags:** Controls the live rollout of `new_checkout_flow` in the demo e-commerce checkout service.
+- **Flagsmith Python SDK:** Integrated directly into `demo-app/app.py` to evaluate `is_feature_enabled("new_checkout_flow")` at runtime and route traffic between the new buggy flow and the safe legacy flow.
+- **Flagsmith REST API (v1 & v2 Feature Versioning):** Used by `agent/tools.py` to inspect environment metadata and target flag state (v1), and to execute safe, versioned production kill-switch rollbacks (v2 Feature Versioning API).
 
 ---
 
@@ -49,7 +49,7 @@ An automated SRE incident response agent and reusable Agent Skill that detects p
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/imemon07/firefighter-killswitch.git
+git clone [https://github.com/imemon07/firefighter-killswitch.git](https://github.com/imemon07/firefighter-killswitch.git)
 cd firefighter-killswitch
 ```
 
@@ -62,10 +62,8 @@ pip install flask flagsmith google-genai python-dotenv requests rich
 ### 3. Configure Environment Variables
 Create a `.env` file in the project root with your Flagsmith and Gemini credentials:
 ```env
-FLAGSMITH_ENV_KEY=your_flagsmith_environment_sdk_key
-FLAGSMITH_API_TOKEN=your_flagsmith_org_or_user_api_token
-FLAGSMITH_PROJECT_ID=your_flagsmith_project_id
-FLAGSMITH_ENV_ID=your_flagsmith_environment_id
+FLAGSMITH_ADMIN_KEY=your_flagsmith_admin_api_token
+FLAGSMITH_CLIENT_KEY=your_flagsmith_environment_client_key
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
@@ -75,7 +73,7 @@ GEMINI_API_KEY=your_gemini_api_key
    ```bash
    python demo-app/app.py
    ```
-3. Open `[http://127.0.0.1:5000/checkout](http://127.0.0.1:5000/checkout)` in your browser to trigger the `500 Internal Server Error` and write the traceback to `demo-app/app.log`.
+3. Open `http://127.0.0.1:5000/checkout` in your browser to trigger the `500 Internal Server Error` and write the traceback to `demo-app/app.log`.
 
 ### 5. Run the Firefighter Agent
 In a second terminal, launch the agent:
